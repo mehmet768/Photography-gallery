@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Photography Gallery</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="bootstrap/bootstrap.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#0f172a',
+                        accent: '#3b82f6',
+                        soft: '#f8fafc'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system ui', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+
+    <style type="text/tailwindcss">
+        @layer utilities{
+    .masonry{
+        column-gap: 1.25rem;
+        column-count: 3;
+    }
+
+        .masonry img{
+            width: 100%;
+            height: 100%;
+        }
+    .masonry-sm{
+        column-count: 1;
+    }
+
+    .masonry-md{
+        column-count: 2;
+    }
+
+    .masonry-item{
+        break-inside: avoid;
+        margin-bottom: 1.25rem;
+    }
+
+    .nav-blur{
+        background: rgba(255,255,255,.8);
+        backdrop-filter: blur(12px);
+    }
+
+    .gallery-item{
+        transition: all 0.3s ease;
+    }
+
+    .gallery-item:hover{
+        transform: translateY(-4px);
+    }
+
+    .form-input:focus{
+        box-shadow: 0 0 0 3px rgba(59,130,246,.15);
+    }
+    nav a{
+        font-size: 16px;
+    }
+
+    #anasayfa{
+        background: url(./images/banner.png);
+        background-size: cover;
+        background-repeat: no-repeat;
+        color: #fff;
+        background-position: center 30%;
+    }
+
+ 
+}
+    </style>
+</head>
+
+<body class="bg-soft text-primary font-sans antialiased">
+    <!-- Navigasyon -->
+    <header class="fixed top-0 left-0 w-full z-50 border-b border-slate-200/60 nav-blur">
+        <div class="container mx-auto px-20 py-4 flex justify-between items-center">
+            <a href="#" class="text-2xl font-bold tracking-tight"><span style="color: red;">Foto</span>|<span
+                    style="color: #3b82f6;">Galeri</span></a>
+            <nav class="hidden md:flex gap-8 text-sm font-medium text-dark">
+                <a href="#anasayfa" class="hover:text-accent transition-colors">Ana Sayfa</a>
+                <a href="#galeri" class="hover:text-accent transition-colors">Galeri</a>
+                <a href="#hakkimizda" class="hover:text-accent transition-colors">Hakkımızda</a>
+                <a href="#iletisim" class="hover:text-accent transition-colors">İletişim</a>
+            </nav>
+            <button id="menuBtn" class="md:hidden text-2xl"><i class="fa fa-bars"></i></button>
+        </div>
+        <!-- Mobil Menü -->
+        <div id="mobileMenu" class="md:hidden hidden bg-white border-t border-slate-100">
+            <div class="container mx-auto px-6 py-3 flex flex-col gap-3">
+                <a href="#anasayfa" class="py-2 hover:text-accent">Ana Sayfa</a>
+                <a href="#galeri" class="py-2 hover:text-accent">Galeri</a>
+                <a href="#hakkimizda" class="py-2 hover:text-accent">Hakkımızda</a>
+                <a href="#iletisim" class="py-2 hover:text-accent">İletişim</a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Bölümü -->
+
+        <section id="anasayfa" class="pt-40 pb-28 px-6 ">
+            <div class="container mx-auto text-center max-w-4xl">
+                <h1 class="text-[clamp(2.5rem,6vw,4rem)] font-bold leading-tight mb-6" style="color: #c2c5cc;">
+                    Anılarınızı Sanata Dönüştürün
+                </h1>
+                <p class="text-lg md:text-xl text-slate-600 mb-10" style="color: #c2c5cc;">Profesyonel fotoğrafçılık
+                    hizmetleri ve özenle
+                    hazırlanmış fotoğraf arşivi</p>
+                <a href="#galeri"
+                    class="inline-block bg-accent text-white px-8 py-3 rounded-lg font-medium shadow-lg shadow-blue-500/20 hover:bg-blue-600 transition-all">Galeri
+                    Keşfet</a>
+            </div>
+        </section>
+
+        <!-- Galeri Bölümü -->
+        <section id="galeri" class="py-20 px-6 bg-white">
+            <div class="container">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl font-bold mb-3 text-dark" >Fotoğraf Galerimiz</h2>
+                    <p class="text-slate-500">Kategorilere göz atın, çalışmalarımızı inceleyin</p>
+                </div>
+
+                <!-- Filtreleme Butonları -->
+                <div class="flex flex-wrap justify-center gap-3 mb-10">
+                    <button data-filter="hepsi"
+                        class="filter-btn bg-accent text-white px-5 py-2 rounded-full text-sm font-medium">Hepsi</button>
+                    <button data-filter="düğün"
+                        class="filter-btn bg-slate-100 px-5 py-2 rounded-full text-sm font-medium hover:bg-slate-200">Düğün</button>
+                    <button data-filter="manzara"
+                        class="filter-btn bg-slate-100 px-5 py-2 rounded-full text-sm font-medium hover:bg-slate-200">Manzara</button>
+                    <button data-filter="portre"
+                        class="filter-btn bg-slate-100 px-5 py-2 rounded-full text-sm font-medium hover:bg-slate-200">Portre</button>
+                    <button data-filter="dogumgunu"
+                        class="filter-btn bg-slate-100 px-5 py-2 rounded-full text-sm font-medium hover:bg-slate-200">Doğum
+                        Günü</button>
+                </div>
+            </div>
+            <!-- Galeri Izgarası -->
+
+
+            <div class="masonry masonry-sm md:masonry-md" id="galleryGrid">
+                <div class="container">
+
+                    <div class="row">
+
+                        <div class="col-sm-6 gap-0 masonry-item gallery-item" data-category="düğün">
+                            <img src="images/dugun1.png" alt="Düğün Fotoğrafı" class=" h-auto rounded-xl shadow-md "
+                                style="height: 350px !important;">
+                        </div>
+
+                        <div class="col-sm-6 gap-0 masonry-item gallery-item" data-category="manzara">
+                            <img src="images/manzara1.png" alt="Manzara Fotoğrafı"
+                                class="   rounded-xl shadow-md object-cover" style="height: 390px;width: 100%;">
+                        </div>
+
+
+                        <div class="col-sm-6 gap-0 masonry-item gallery-item" data-category="düğün">
+                            <img src="images/dugun2.png" alt="Düğün Fotoğrafı"
+                                class=" rounded-xl shadow-md object-cover" style="height: 390px;width: 100%;">
+                        </div>
+                        <div class="col-sm-6 gap-0 masonry-item gallery-item" data-category="portre">
+                            <img src="images/portre1.png" alt="Portre Fotoğrafı" class="h-auto  rounded-xl shadow-md "
+                                style="height: 300px !important;">
+                        </div>
+                        <div class="col-sm-6 gap-0 masonry-item gallery-item" data-category="dogumgunu">
+                            <img src=" images/dogum1.png" alt="Doğumgünü Fotoğrafı"
+                                class="h-auto  rounded-xl shadow-md object-cover" style="height: 350px !important;">
+                        </div>
+
+                        <div class="col-sm-6 gap-0 masonry-item gallery-item" data-category="portre">
+                            <img src="images/portre2.png" alt="Portre Fotoğrafı"
+                                class="  rounded-xl shadow-md object-cover" style="height: 390px;width: 100%;">
+                        </div>
+
+
+
+
+                        <div class="col-sm-6 gap-0 masonry-item gallery-item" data-category="dogumgunu">
+                            <img src="images/dogum2.png" alt="Doğumgünü Fotoğrafı"
+                                class="  rounded-xl shadow-md object-cover" style="height: 390px;width: 100%;">
+                        </div>
+                        <div class=" col-sm-6 gap-0 masonry-item gallery-item" data-category="manzara">
+                            <img src="images/manzara2.png" alt="Manzara Fotoğrafı"
+                                class=" h-auto rounded-xl shadow-md object-cover" style="height: 350px !important;">
+                        </div>
+
+
+                    </div>
+
+
+                </div>
+
+
+
+
+            </div>
+
+
+        </section>
+
+        <!-- Hakkımızda -->
+        <section id="hakkimizda" class="py-20 px-6 bg-slate-50">
+            <div class="container mx-auto max-w-5xl">
+                <div class="grid md:grid-cols-2 gap-12 items-center">
+                    <div>
+                        <h2 class="text-3xl font-bold mb-4 text-dark">Hakkımızda</h2>
+                        <p class="text-slate-600" mb-4>Yılların deneyimiyle, en özel anlarınızı ölümsüzleştiriyoruz.
+                            Düğün, portre, manzara ve özel gün fotoğraflarında estetik ve kaliteyi bir araya
+                            getiriyoruz.</p> <br>
+                        <p class="text-slate-600">Amacımız sadece fotoğraf çekmek değil; duygularınızı, hikayenizi ve
+                            benzersizliğinizi en güzel şekilde yansıtmak. Her karede sizin hikayeniz var.</p>
+
+                    </div>
+
+                    <div class="rounded-xl overflow-hidden shadow-xl">
+                        <img src="images/hakkimizda.png" alt="Hakkımızda" class="w-full h-auto object-cover">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!--İletişim Formu-->
+        <section id="iletisim" class="bg-white">
+            <div class="container mx-auto max-w-5xl">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl font-bold mb-3 pt-5 text-dark">İletişim</h2>
+                    <p class="text-slate-500">Hizmetlerimiz, fiyatlandırma veya projeleriniz için bizimle iletişime
+                        geçin.</p>
+                </div>
+                <div class="grid xl:grid-cols-5 gap-5">
+                    <!--İletişim Bilgileri-->
+                    <div class="md:col-span-2 space-y-6">
+                        <div class="flex items-start gap-4">
+                            <i class="fa fa-map-marker text-accent text-xl mt-1"></i>
+                            <div>
+                                <h4 class="font-semibold">Adres</h4>
+                                <p class="text-slate-500">Kocaeli,Türkiye</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-4">
+                            <i class="fa fa-envelope text-accent text-xl mt-1"></i>
+                            <div>
+                                <h4 class="font-semibold">E-posta</h4>
+                                <p class="text-slate-500">info@fotogaleri.com</p>
+                            </div>
+                        </div>
+
+
+                        <div class="flex items-start gap-4">
+                            <i class="fa fa-phone text-accent text-xl mt-1"></i>
+                            <div>
+                                <h4 class="font-semibold">Telefon</h4>
+                                <p class="text-slate-500">+90 (262) XXX XX XX</p>
+                            </div>
+                        </div>
+
+                        <div class="pt-4 flex gap-4 text-xl">
+                            <a href="#" class="text-slate-400 hover:text-accent transition-colors"><i
+                                    class="fa fa-instagram"></i></a>
+                            <a href="#" class="text-slate-400 hover:text-accent transition-colors"><i
+                                    class="fa fa-facebook"></i></a>
+                            <a href="#" class="text-slate-400 hover:text-accent transition-colors"><i
+                                    class="fa fa-twitter"></i></a>
+                            <a href="#" class="text-slate-400 hover:text-accent transition-colors"><i
+                                    class="fa fa-whatsapp"></i></a>
+                        </div>
+
+                    </div>
+                    <!--Form-->
+                    <div class="md:col-span-3 bg-slate-50 mb-10 p-6 md:p-8 rounded-2xl border border-slate-100 shadow-sm text-dark">
+                        <form action="" id="contactForm" class="space-y-4">
+
+                            <div class="grid md:grid-cols-2 gap-4">
+                                <div>
+                                    <label for="" class="block text-sm font-medium mb-1">Adınız *</label>
+                                    <input type="text" name="ad" required
+                                        class="form-input w-full px-4 py-2.5 rounded-lg border  border-slate-200 outline-none transition-all">
+                                </div>
+
+                                <div>
+                                    <label for="" class="block text-sm font-medium mb-1">Soyadınız *</label>
+                                    <input type="text" name="soyad" required
+                                        class="form-input w-full px-4 py-2.5 rounded-lg border  border-slate-200 outline-none transition-all">
+                                </div>
+
+                                <div>
+                                    <label for="" class="block text-sm font-medium mb-1">Email *</label>
+                                    <input type="email" name="email" required
+                                        class="form-input w-full px-4 py-2.5 rounded-lg border  border-slate-200 outline-none transition-all">
+                                </div>
+
+                                <div>
+                                    <label for="" class="block text-sm font-medium mb-1">Telefon</label>
+                                    <input type="tel" name="telefon" required
+                                        class="form-input w-full px-4 py-2.5 rounded-lg border  border-slate-200 outline-none transition-all">
+                                </div>
+
+                                <div>
+                                    <label for="" class="block text-sm font-medium mb-1">Hizmet Türü</label>
+                                    <select name="hizmet" id=""
+                                        class="form-input w-full px-4 py-2.5 rounded-lg border border-slate-200 outline-none  transition-all">
+
+                                        <option value="">Seçiniz</option>
+                                        <option value="düğün">Düğün Fotoğrafçılığı</option>
+                                        <option value="portre">Potre Çekimi</option>
+                                        <option value="manzara">Manzara/Seyahat</option>
+                                        <option value="etkinlik">Etkinlik/Doğumgünü</option>
+                                        <option value="diger">Diğer</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label for="" class="block text-sm font-medium mb-1">Mesajınız *</label>
+                                    <textarea name="mesaj" id="" required rows="4"
+                                        class="form-input w-full px-4 py-2.5 rounded-lg border border-slate-200 outline-none transition-all"></textarea>
+                                </div>
+                                <button type="submit"
+                                    class="w-full bg-accent text-white py-3 rounded-lg font-medium hover:bg-blue-600 transition-all shadow-md shadow-blue-500/10">Mesajı
+                                    Gönder
+                                    <i class="fa fa-paper-plane ml-2"></i></button>
+                                <div id="formMessage" class="hidden text-center py-3 rounded-lg mt-3"></div>
+                            </div>
+
+                        </form>
+
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!--Footer-->
+    <footer class="text-white py-10 px-6" style="background-color: #0F172A;">
+        <div class="container mx-auto text-center">
+            <p class="text-slate-300">© 2026 FotoGaleri — Tüm Hakları Saklıdır.</p>
+        </div>
+    </footer>
+    <script src="script.js"></script>
+    <script src="bootstrap/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>
